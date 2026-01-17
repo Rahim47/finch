@@ -1,0 +1,63 @@
+import { Styles } from "../common/styles.slint";
+import { CustomButton } from "button.slint";
+import { Palette } from "std-widgets.slint";
+
+export component ErrorDialog {
+    callback dismissed();
+    in property <string> message;
+    in property <length> w;
+    in property <length> h;
+
+    width: w;
+    height: h;
+
+    Rectangle {
+        border-width: 2px;
+        border-color: #222c3b;
+        background: #50617a;
+        border-radius: 6px;
+        VerticalLayout {
+            spacing: 5px;
+            Rectangle {
+                border-radius: 6px;
+                width: root.w;
+                height: root.h * 0.28;
+                background: #222c3b;
+                Text {
+                    text: "Error!";
+                    font-size: 13px;
+                    vertical-alignment: center;
+                }
+            }
+
+            Rectangle {
+                Text {
+                    text: root.message;
+                    height: root.h * 0.3;
+                    width: root.w;
+                    font-size: 14px;
+                    wrap: word-wrap;
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                }
+            }
+
+            HorizontalLayout {
+                padding-right: 30px;
+                padding-bottom: 10px;
+                alignment: end;
+                CustomButton {
+                    background: Styles.button-gradient;
+                    h: root.height * 0.2;
+                    w: root.width * 0.2;
+                    border-radius: 3px;
+                    title: "ok";
+                    font-size: 16px;
+                    clicked => {
+                        root.dismissed();
+                    }
+                }
+            }
+        }
+    }
+}

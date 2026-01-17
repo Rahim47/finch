@@ -1,0 +1,34 @@
+
+export component CustomButton {
+    callback clicked();
+    in property <string> title;
+    in property <length> h;
+    in property <length> w;
+    in property <length> font-size;
+    in property <brush> background;
+    in property <length> border-radius;
+    in property <bool> enabled: true;
+
+    Rectangle {
+        background: root.background;
+        height: root.h;
+        width: root.w;
+        border-radius: root.border-radius;
+
+        Text {
+            text: root.title;
+            font-size: root.font-size;
+            horizontal-alignment: center;
+            vertical-alignment: center;
+            // anchors.center-in: parent;
+        }
+
+        TouchArea {
+            // anchors.fill: parent;
+            enabled: root.enabled;
+            clicked => {
+                root.clicked();
+            }
+        }
+    }
+}
